@@ -71,7 +71,7 @@ form.addEventListener('submit', e => {
   }
   const d = new FormData(form);
   const corpo = `Nome: ${d.get('nome')}\nTelefone: ${d.get('tel')}\nE-mail: ${d.get('email')}\nInteresse: ${d.get('interesse')}\n\n${d.get('msg')}`;
-  location.href = `mailto:contato@savanahempreendimentos.com.br?subject=${encodeURIComponent('Contato pelo site: ' + d.get('interesse'))}&body=${encodeURIComponent(corpo)}`;
+  location.href = `mailto:financeiro@savanahempreendimentos.com.br?subject=${encodeURIComponent('Contato pelo site: ' + d.get('interesse'))}&body=${encodeURIComponent(corpo)}`;
   status.className = 'form__status ok';
   status.textContent = 'Abrimos seu aplicativo de e-mail com a mensagem pronta. É só enviar.';
 });
