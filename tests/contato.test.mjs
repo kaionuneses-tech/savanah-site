@@ -1,0 +1,10 @@
+import assert from 'node:assert';
+import { validar } from '../functions/api/contato.js';
+assert.ok(validar({ nome: 'Ana', tel: '27 9999' }));
+assert.ok(validar({ nome: 'Ana', email: 'a@b.com' }));
+assert.equal(validar({ nome: '', tel: '1' }), null);
+assert.equal(validar({ nome: 'Ana' }), null);
+assert.equal(validar({ nome: 'Ana', email: 'sem-arroba' }), null);
+assert.equal(validar({ nome: 'x'.repeat(121), tel: '1' }), null);
+assert.equal(validar({ nome: 'Ana', tel: 5 }), null);
+console.log('ok');

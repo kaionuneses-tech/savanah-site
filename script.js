@@ -45,11 +45,10 @@ document.querySelectorAll('[data-interesse]').forEach(a =>
   a.addEventListener('click', () => { interesse.value = a.dataset.interesse; })
 );
 
-// Formulário: valida e abre o e-mail com a mensagem pronta
-// shortcut: usa mailto, sem backend; trocar por um endpoint (ex.: Formspree ou API própria) quando houver servidor
+// Formulário: valida e envia para financeiro@ pelo servidor do site (functions/api/contato.js)
 const form = document.getElementById('form');
 const status = form.querySelector('.form__status');
-form.addEventListener('submit', e => {
+form.addEventListener('submit', async e => {
   e.preventDefault();
   // Nome obrigatório; basta um contato (telefone ou e-mail), e o e-mail, se preenchido, precisa ser válido
   const nome = form.nome, tel = form.tel, email = form.email;
@@ -70,8 +69,25 @@ form.addEventListener('submit', e => {
     return;
   }
   const d = new FormData(form);
-  const corpo = `Nome: ${d.get('nome')}\nTelefone: ${d.get('tel')}\nE-mail: ${d.get('email')}\nInteresse: ${d.get('interesse')}\n\n${d.get('msg')}`;
-  location.href = `mailto:financeiro@savanahempreendimentos.com.br?subject=${encodeURIComponent('Contato pelo site: ' + d.get('interesse'))}&body=${encodeURIComponent(corpo)}`;
-  status.className = 'form__status ok';
-  status.textContent = 'Abrimos seu aplicativo de e-mail com a mensagem pronta. É só enviar.';
+  if (d.get('botcheck')) return; // campo escondido: só robôs preenchem
+  const botao = form.querySelector('button[type=submit]');
+  botao.disabled = true;
+  status.className = 'form__status';
+  status.textContent = 'Enviando…';
+  try {
+    const r = await fetch('/api/contato', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(Object.fromEntries(d)),
+    });
+    if (!r.ok) throw new Error();
+    form.reset();
+    status.className = 'form__status ok';
+    status.textContent = 'Mensagem enviada! Vamos retornar o contato em breve.';
+  } catch {
+    status.className = 'form__status erro';
+    status.innerHTML = 'Não conseguimos enviar agora. Fale com a gente pelo <a href="https://wa.me/5527998117796">WhatsApp</a> ou pelo e-mail <a href="mailto:financeiro@savanahempreendimentos.com.br">financeiro@savanahempreendimentos.com.br</a>.';
+  } finally {
+    botao.disabled = false;
+  }
 });

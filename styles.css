@@ -224,6 +224,7 @@ a { color: inherit; }
 .form__status { margin: 0; min-height: 1.5em; font-size: 0.95rem; }
 .form__status.erro { color: #A3361F; }
 .form__status.ok { color: var(--savanah); }
+.form__isca { display: none; }
 
 /* Rodapé */
 /* Rodapé: único lugar com a logo completa, no fundo branco original dela */
